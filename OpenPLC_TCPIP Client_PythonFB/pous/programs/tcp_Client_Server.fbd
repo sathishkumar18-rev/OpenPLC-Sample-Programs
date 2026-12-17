@@ -1,0 +1,1344 @@
+PROGRAM tcp_Client_Server
+  VAR
+    TCP_CLIENT_FB0 : TCP_CLIENT_FB;
+    TCP_SEND_REQ : BOOL;
+    TCP_OK : BOOL;
+    RECVD_DATA : STRING;
+    REVD_OK : BOOL;
+    ERR_OCC : BOOL;
+    TCP_SEND_REQ_1 : BOOL;
+    LISTEN_OK : BOOL;
+    CLIENT_OK : BOOL;
+    RECVD_DATA_1 : STRING;
+    REVD_OK_1 : BOOL;
+    ERR_OCC_1 : BOOL;
+  END_VAR
+
+{
+  "name": "tcp_Client_Server",
+  "rung": {
+    "comment": "",
+    "edges": [
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_68a89630-2217-4e61-9e3f-f18511c6df7c",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7",
+        "targetHandle": "HOST",
+        "id": "xy-edge__INPUT-VARIABLE_68a89630-2217-4e61-9e3f-f18511c6df7coutput-variable-BLOCK_dd5f5e7e-c6b1-4803-bc22-f629f11f05aaHOST"
+      },
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_4b316496-a81b-40c1-9509-78c6c4f457c7",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7",
+        "targetHandle": "PORT",
+        "id": "xy-edge__INPUT-VARIABLE_4b316496-a81b-40c1-9509-78c6c4f457c7output-variable-BLOCK_dd5f5e7e-c6b1-4803-bc22-f629f11f05aaPORT"
+      },
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_544f3347-fdfe-4595-9cd7-7298fcc5fbe4",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7",
+        "targetHandle": "SEND_DATA",
+        "id": "xy-edge__INPUT-VARIABLE_544f3347-fdfe-4595-9cd7-7298fcc5fbe4output-variable-BLOCK_dd5f5e7e-c6b1-4803-bc22-f629f11f05aaSEND_DATA"
+      },
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_28421101-8bb0-4ba7-a39c-e2b06bec4658",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7",
+        "targetHandle": "SEND_TRIG",
+        "id": "xy-edge__INPUT-VARIABLE_28421101-8bb0-4ba7-a39c-e2b06bec4658output-variable-BLOCK_dd5f5e7e-c6b1-4803-bc22-f629f11f05aaSEND_TRIG"
+      },
+      {
+        "type": "smoothstep",
+        "source": "BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7",
+        "sourceHandle": "CONNECTED",
+        "target": "OUTPUT-VARIABLE_380a9f4c-22b5-41d2-871f-902952ccd92e",
+        "targetHandle": "input-variable",
+        "id": "xy-edge__BLOCK_dd5f5e7e-c6b1-4803-bc22-f629f11f05aaCONNECTED-OUTPUT-VARIABLE_380a9f4c-22b5-41d2-871f-902952ccd92einput-variable"
+      },
+      {
+        "type": "smoothstep",
+        "source": "BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7",
+        "sourceHandle": "RECV_DATA",
+        "target": "OUTPUT-VARIABLE_b9e71650-2314-47e4-8a22-b3bffc9e8af0",
+        "targetHandle": "input-variable",
+        "id": "xy-edge__BLOCK_dd5f5e7e-c6b1-4803-bc22-f629f11f05aaRECV_DATA-OUTPUT-VARIABLE_b9e71650-2314-47e4-8a22-b3bffc9e8af0input-variable"
+      },
+      {
+        "type": "smoothstep",
+        "source": "BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7",
+        "sourceHandle": "ERROR",
+        "target": "OUTPUT-VARIABLE_153deea7-9ce6-42ba-891a-a4bb2ffca08f",
+        "targetHandle": "input-variable",
+        "id": "xy-edge__BLOCK_dd5f5e7e-c6b1-4803-bc22-f629f11f05aaERROR-OUTPUT-VARIABLE_153deea7-9ce6-42ba-891a-a4bb2ffca08finput-variable"
+      },
+      {
+        "type": "smoothstep",
+        "source": "BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7",
+        "sourceHandle": "DATA_RCVD",
+        "target": "OUTPUT-VARIABLE_1305687f-8f81-4315-b320-bd60e9150bad",
+        "targetHandle": "input-variable",
+        "id": "xy-edge__BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7DATA_RCVD-OUTPUT-VARIABLE_1305687f-8f81-4315-b320-bd60e9150badinput-variable"
+      },
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_4947d2fd-92ed-4550-9270-768986323218",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7",
+        "targetHandle": "ENABLE",
+        "id": "xy-edge__INPUT-VARIABLE_4947d2fd-92ed-4550-9270-768986323218output-variable-BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7ENABLE"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "BLOCK_cf07c600-fd51-4916-91f8-b1f0617ac2b7",
+        "type": "block",
+        "position": {
+          "x": 240,
+          "y": 128
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 176
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 48
+              },
+              "id": "ENABLE",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 48,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 224
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 96
+              },
+              "id": "HOST",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 96,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 272
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 144
+              },
+              "id": "PORT",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 144,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 320
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 192
+              },
+              "id": "SEND_DATA",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 192,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 368
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 240
+              },
+              "id": "SEND_TRIG",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 240,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 456,
+                "y": 176
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 48
+              },
+              "id": "CONNECTED",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 48,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 456,
+                "y": 224
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 96
+              },
+              "id": "RECV_DATA",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 96,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 456,
+                "y": 272
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 144
+              },
+              "id": "DATA_RCVD",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 144,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 456,
+                "y": 320
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 192
+              },
+              "id": "ERROR",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 192,
+                "right": 0
+              }
+            }
+          ],
+          "inputHandles": [
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 176
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 48
+              },
+              "id": "ENABLE",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 48,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 224
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 96
+              },
+              "id": "HOST",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 96,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 272
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 144
+              },
+              "id": "PORT",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 144,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 320
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 192
+              },
+              "id": "SEND_DATA",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 192,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 368
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 240
+              },
+              "id": "SEND_TRIG",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 240,
+                "left": 0
+              }
+            }
+          ],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 456,
+                "y": 176
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 48
+              },
+              "id": "CONNECTED",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 48,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 456,
+                "y": 224
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 96
+              },
+              "id": "RECV_DATA",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 96,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 456,
+                "y": 272
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 144
+              },
+              "id": "DATA_RCVD",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 144,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 456,
+                "y": 320
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 192
+              },
+              "id": "ERROR",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 192,
+                "right": 0
+              }
+            }
+          ],
+          "inputConnector": {
+            "glbPosition": {
+              "x": 240,
+              "y": 176
+            },
+            "relPosition": {
+              "x": 0,
+              "y": 48
+            },
+            "id": "ENABLE",
+            "position": "left",
+            "type": "target",
+            "style": {
+              "top": 48,
+              "left": 0
+            }
+          },
+          "outputConnector": {
+            "glbPosition": {
+              "x": 456,
+              "y": 176
+            },
+            "relPosition": {
+              "x": 216,
+              "y": 48
+            },
+            "id": "CONNECTED",
+            "position": "right",
+            "type": "source",
+            "style": {
+              "top": 48,
+              "right": 0
+            }
+          },
+          "numericId": "9642890",
+          "variant": {
+            "name": "TCP_CLIENT_FB",
+            "type": "function-block",
+            "variables": [
+              {
+                "name": "ENABLE",
+                "class": "input",
+                "type": {
+                  "value": "BOOL",
+                  "definition": "base-type"
+                },
+                "location": "",
+                "documentation": "",
+                "debug": false
+              },
+              {
+                "name": "HOST",
+                "class": "input",
+                "type": {
+                  "value": "STRING",
+                  "definition": "base-type"
+                },
+                "location": "",
+                "documentation": "",
+                "debug": false
+              },
+              {
+                "name": "PORT",
+                "class": "input",
+                "type": {
+                  "value": "INT",
+                  "definition": "base-type"
+                },
+                "location": "",
+                "documentation": "",
+                "debug": false
+              },
+              {
+                "name": "SEND_DATA",
+                "class": "input",
+                "type": {
+                  "value": "STRING",
+                  "definition": "base-type"
+                },
+                "location": "",
+                "documentation": "",
+                "debug": false
+              },
+              {
+                "name": "SEND_TRIG",
+                "class": "input",
+                "type": {
+                  "value": "BOOL",
+                  "definition": "base-type"
+                },
+                "location": "",
+                "documentation": "",
+                "debug": false
+              },
+              {
+                "name": "CONNECTED",
+                "class": "output",
+                "type": {
+                  "value": "BOOL",
+                  "definition": "base-type"
+                },
+                "location": "",
+                "documentation": "",
+                "debug": false
+              },
+              {
+                "name": "RECV_DATA",
+                "class": "output",
+                "type": {
+                  "value": "STRING",
+                  "definition": "base-type"
+                },
+                "location": "",
+                "documentation": "",
+                "debug": false
+              },
+              {
+                "name": "DATA_RCVD",
+                "class": "output",
+                "type": {
+                  "value": "BOOL",
+                  "definition": "base-type"
+                },
+                "location": "",
+                "documentation": "",
+                "debug": false
+              },
+              {
+                "name": "ERROR",
+                "class": "output",
+                "type": {
+                  "value": "BOOL",
+                  "definition": "base-type"
+                },
+                "location": "",
+                "documentation": "",
+                "debug": false
+              }
+            ]
+          },
+          "variable": {
+            "id": "5d8201ce-6101-4faa-8372-29bd78ea340c",
+            "name": "TCP_CLIENT_FB0",
+            "type": {
+              "definition": "derived",
+              "value": "TCP_CLIENT_FB"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "executionControl": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "width": 216,
+        "height": 264,
+        "measured": {
+          "width": 216,
+          "height": 264
+        },
+        "draggable": true,
+        "selectable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "INPUT-VARIABLE_4947d2fd-92ed-4550-9270-768986323218",
+        "type": "input-variable",
+        "position": {
+          "x": 48,
+          "y": 160
+        },
+        "width": 160,
+        "height": 32,
+        "measured": {
+          "width": 160,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 192,
+                "y": 160
+              },
+              "relPosition": {
+                "x": 144,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 192,
+                "y": 160
+              },
+              "relPosition": {
+                "x": 144,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 192,
+              "y": 160
+            },
+            "relPosition": {
+              "x": 144,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "4281258",
+          "variable": {
+            "id": "",
+            "name": "GVL.TCPCL_Startup_Delay",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "INPUT-VARIABLE_68a89630-2217-4e61-9e3f-f18511c6df7c",
+        "type": "input-variable",
+        "position": {
+          "x": 128,
+          "y": 208
+        },
+        "width": 80,
+        "height": 32,
+        "measured": {
+          "width": 80,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 176,
+                "y": 208
+              },
+              "relPosition": {
+                "x": 64,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 176,
+                "y": 208
+              },
+              "relPosition": {
+                "x": 64,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 176,
+              "y": 208
+            },
+            "relPosition": {
+              "x": 64,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "1703945",
+          "variable": {
+            "name": "'127.0.0.1'"
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "INPUT-VARIABLE_4b316496-a81b-40c1-9509-78c6c4f457c7",
+        "type": "input-variable",
+        "position": {
+          "x": 144,
+          "y": 256
+        },
+        "width": 64,
+        "height": 32,
+        "measured": {
+          "width": 64,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 208,
+                "y": 256
+              },
+              "relPosition": {
+                "x": 48,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 208,
+                "y": 256
+              },
+              "relPosition": {
+                "x": 48,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 208,
+              "y": 256
+            },
+            "relPosition": {
+              "x": 48,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "8916426",
+          "variable": {
+            "name": "5000"
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "INPUT-VARIABLE_544f3347-fdfe-4595-9cd7-7298fcc5fbe4",
+        "type": "input-variable",
+        "position": {
+          "x": 16,
+          "y": 304
+        },
+        "width": 192,
+        "height": 32,
+        "measured": {
+          "width": 192,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 208,
+                "y": 304
+              },
+              "relPosition": {
+                "x": 176,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 208,
+                "y": 304
+              },
+              "relPosition": {
+                "x": 176,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 208,
+              "y": 304
+            },
+            "relPosition": {
+              "x": 176,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "467379",
+          "variable": {
+            "name": "'TCP CLIENT SEND DATA - HI'"
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "INPUT-VARIABLE_28421101-8bb0-4ba7-a39c-e2b06bec4658",
+        "type": "input-variable",
+        "position": {
+          "x": 96,
+          "y": 352
+        },
+        "width": 112,
+        "height": 32,
+        "measured": {
+          "width": 112,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 192,
+                "y": 352
+              },
+              "relPosition": {
+                "x": 96,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 192,
+                "y": 352
+              },
+              "relPosition": {
+                "x": 96,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 192,
+              "y": 352
+            },
+            "relPosition": {
+              "x": 96,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "3279780",
+          "variable": {
+            "id": "dcd8fb16-9156-452f-8127-fc3d892e9389",
+            "name": "TCP_SEND_REQ",
+            "type": {
+              "definition": "base-type",
+              "value": "dint"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "OUTPUT-VARIABLE_380a9f4c-22b5-41d2-871f-902952ccd92e",
+        "type": "output-variable",
+        "position": {
+          "x": 496,
+          "y": 160
+        },
+        "width": 80,
+        "height": 32,
+        "measured": {
+          "width": 80,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 496,
+                "y": 192
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "inputHandles": [
+            {
+              "glbPosition": {
+                "x": 496,
+                "y": 192
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "outputHandles": [],
+          "inputConnector": {
+            "glbPosition": {
+              "x": 496,
+              "y": 192
+            },
+            "relPosition": {
+              "x": 0,
+              "y": 16
+            },
+            "id": "input-variable",
+            "position": "left",
+            "type": "target"
+          },
+          "numericId": "9811425",
+          "variable": {
+            "id": "e7204eac-75fc-46f0-9d0d-45aca8f1ba01",
+            "name": "TCP_OK",
+            "type": {
+              "definition": "base-type",
+              "value": "dint"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "variant": "output-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "OUTPUT-VARIABLE_b9e71650-2314-47e4-8a22-b3bffc9e8af0",
+        "type": "output-variable",
+        "position": {
+          "x": 496,
+          "y": 208
+        },
+        "width": 96,
+        "height": 32,
+        "measured": {
+          "width": 96,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 480,
+                "y": 208
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "inputHandles": [
+            {
+              "glbPosition": {
+                "x": 480,
+                "y": 208
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "outputHandles": [],
+          "inputConnector": {
+            "glbPosition": {
+              "x": 480,
+              "y": 208
+            },
+            "relPosition": {
+              "x": 0,
+              "y": 16
+            },
+            "id": "input-variable",
+            "position": "left",
+            "type": "target"
+          },
+          "numericId": "1434761",
+          "variable": {
+            "id": "df9ee268-35e4-421a-bb1c-f775d55e5b6e",
+            "name": "RECVD_DATA",
+            "type": {
+              "definition": "base-type",
+              "value": "dint"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "variant": "output-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "OUTPUT-VARIABLE_1305687f-8f81-4315-b320-bd60e9150bad",
+        "type": "output-variable",
+        "position": {
+          "x": 496,
+          "y": 256
+        },
+        "width": 80,
+        "height": 32,
+        "measured": {
+          "width": 80,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 512,
+                "y": 288
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "inputHandles": [
+            {
+              "glbPosition": {
+                "x": 512,
+                "y": 288
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "outputHandles": [],
+          "inputConnector": {
+            "glbPosition": {
+              "x": 512,
+              "y": 288
+            },
+            "relPosition": {
+              "x": 0,
+              "y": 16
+            },
+            "id": "input-variable",
+            "position": "left",
+            "type": "target"
+          },
+          "numericId": "4056160",
+          "variable": {
+            "id": "35c45ddb-cac3-4806-89df-fbe716b4a907",
+            "name": "REVD_OK",
+            "type": {
+              "definition": "base-type",
+              "value": "dint"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "variant": "output-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "OUTPUT-VARIABLE_153deea7-9ce6-42ba-891a-a4bb2ffca08f",
+        "type": "output-variable",
+        "position": {
+          "x": 496,
+          "y": 304
+        },
+        "width": 80,
+        "height": 32,
+        "measured": {
+          "width": 80,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 480,
+                "y": 320
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "inputHandles": [
+            {
+              "glbPosition": {
+                "x": 480,
+                "y": 320
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "outputHandles": [],
+          "inputConnector": {
+            "glbPosition": {
+              "x": 480,
+              "y": 320
+            },
+            "relPosition": {
+              "x": 0,
+              "y": 16
+            },
+            "id": "input-variable",
+            "position": "left",
+            "type": "target"
+          },
+          "numericId": "8276716",
+          "variable": {
+            "id": "3809e1f1-8e7b-4738-bbcb-b2e131946ba1",
+            "name": "ERR_OCC",
+            "type": {
+              "definition": "base-type",
+              "value": "dint"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "variant": "output-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "COMMENT_db4736d6-15bb-45ad-9759-a4fdea2d37e4",
+        "type": "comment",
+        "position": {
+          "x": -16,
+          "y": 64
+        },
+        "width": 144,
+        "height": 80,
+        "measured": {
+          "width": 144,
+          "height": 80
+        },
+        "data": {
+          "numericId": "3900045",
+          "draggable": true,
+          "selectable": true,
+          "deletable": true,
+          "content": "TCP IP - CLIENT"
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      }
+    ],
+    "selectedNodes": []
+  }
+}
+END_PROGRAM

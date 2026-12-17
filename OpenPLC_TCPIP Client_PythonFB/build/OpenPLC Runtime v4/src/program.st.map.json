@@ -1,0 +1,19 @@
+{
+  "pouOffsets": {
+    "TCP_CLIENT_FB": {
+      "kind": "FUNCTION_BLOCK",
+      "startLine": 9,
+      "endLine": 464
+    },
+    "ld_Basics": {
+      "kind": "PROGRAM",
+      "startLine": 466,
+      "endLine": 541
+    },
+    "tcp_Client_Server": {
+      "kind": "PROGRAM",
+      "startLine": 543,
+      "endLine": 567
+    }
+  }
+}

@@ -1,0 +1,607 @@
+{
+  "version": 2,
+  "md5": "f6ede45b90e1ffd7ab919fde78245805",
+  "typeTags": {
+    "BOOL": 0,
+    "SINT": 1,
+    "USINT": 2,
+    "INT": 3,
+    "UINT": 4,
+    "DINT": 5,
+    "UDINT": 6,
+    "LINT": 7,
+    "ULINT": 8,
+    "REAL": 9,
+    "LREAL": 10,
+    "BYTE": 11,
+    "WORD": 12,
+    "DWORD": 13,
+    "LWORD": 14,
+    "TIME": 15,
+    "DATE": 16,
+    "TOD": 17,
+    "DT": 18,
+    "STRING": 19,
+    "WSTRING": 20
+  },
+  "arrays": [
+    {
+      "index": 0,
+      "count": 3
+    },
+    {
+      "index": 1,
+      "count": 51
+    },
+    {
+      "index": 2,
+      "count": 23
+    }
+  ],
+  "leaves": [
+    {
+      "arrayIdx": 0,
+      "elemIdx": 0,
+      "path": "GVL.MQTT_STARTUP_DELAY",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 0,
+      "elemIdx": 1,
+      "path": "GVL.TCPCL_STARTUP_DELAY",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 0,
+      "elemIdx": 2,
+      "path": "GVL.TCPSV_STARTUP_DELAY",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 0,
+      "path": "INSTANCE0.MOTOR_ON",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 1,
+      "path": "INSTANCE0.TON0.IN",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 2,
+      "path": "INSTANCE0.TON0.PT",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 3,
+      "path": "INSTANCE0.TON0.Q",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 4,
+      "path": "INSTANCE0.TON0.ET",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 5,
+      "path": "INSTANCE0.TON1.IN",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 6,
+      "path": "INSTANCE0.TON1.PT",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 7,
+      "path": "INSTANCE0.TON1.Q",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 8,
+      "path": "INSTANCE0.TON1.ET",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 9,
+      "path": "INSTANCE0.BLINK_OFF",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 10,
+      "path": "INSTANCE0.BLINK_ON",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 11,
+      "path": "INSTANCE0.BLINK_OFF_DELAY",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 12,
+      "path": "INSTANCE0.BLINK_ON_DELAY",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 13,
+      "path": "INSTANCE0.MESSAGE_TEXT",
+      "type": "WSTRING",
+      "size": 253
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 14,
+      "path": "INSTANCE0.ALWAYS_ON",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 15,
+      "path": "INSTANCE0.TON2.IN",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 16,
+      "path": "INSTANCE0.TON2.PT",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 17,
+      "path": "INSTANCE0.TON2.Q",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 18,
+      "path": "INSTANCE0.TON2.ET",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 19,
+      "path": "INSTANCE0.TON3.IN",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 20,
+      "path": "INSTANCE0.TON3.PT",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 21,
+      "path": "INSTANCE0.TON3.Q",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 22,
+      "path": "INSTANCE0.TON3.ET",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 23,
+      "path": "INSTANCE0.TON4.IN",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 24,
+      "path": "INSTANCE0.TON4.PT",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 25,
+      "path": "INSTANCE0.TON4.Q",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 26,
+      "path": "INSTANCE0.TON4.ET",
+      "type": "TIME",
+      "size": 8
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 27,
+      "path": "INSTANCE0.START_PB",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 28,
+      "path": "INSTANCE0.STOP_PB",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 29,
+      "path": "INSTANCE0.OPC_DATA_1",
+      "type": "INT",
+      "size": 2
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 30,
+      "path": "INSTANCE0.OPC_DATA_2",
+      "type": "DINT",
+      "size": 4
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 31,
+      "path": "INSTANCE0.OPC_DATA_3",
+      "type": "DINT",
+      "size": 4
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 32,
+      "path": "INSTANCE0._TMP_R_TRIG8170820.CLK",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 33,
+      "path": "INSTANCE0._TMP_R_TRIG8170820.Q",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 34,
+      "path": "INSTANCE0._TMP_R_TRIG8170820.M",
+      "type": "BOOL",
+      "size": 1,
+      "retain": true
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 35,
+      "path": "INSTANCE0.R_TRIG1.CLK",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 36,
+      "path": "INSTANCE0.R_TRIG1.Q",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 37,
+      "path": "INSTANCE0.R_TRIG1.M",
+      "type": "BOOL",
+      "size": 1,
+      "retain": true
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 38,
+      "path": "INSTANCE0.R_TRIG2.CLK",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 39,
+      "path": "INSTANCE0.R_TRIG2.Q",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 40,
+      "path": "INSTANCE0.R_TRIG2.M",
+      "type": "BOOL",
+      "size": 1,
+      "retain": true
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 41,
+      "path": "INSTANCE0._TMP_MOVE3701373_ENO",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 42,
+      "path": "INSTANCE0._TMP_MOVE3701373_OUT",
+      "type": "WSTRING",
+      "size": 253
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 43,
+      "path": "INSTANCE0._TMP_MOVE8232076_ENO",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 44,
+      "path": "INSTANCE0._TMP_MOVE8232076_OUT",
+      "type": "WSTRING",
+      "size": 253
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 45,
+      "path": "INSTANCE0._TMP_INC10104032_ENO",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 46,
+      "path": "INSTANCE0._TMP_INC10104032_OUT",
+      "type": "INT",
+      "size": 2
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 47,
+      "path": "INSTANCE0._TMP_SUB5459386_ENO",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 48,
+      "path": "INSTANCE0._TMP_SUB5459386_OUT",
+      "type": "DINT",
+      "size": 4
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 49,
+      "path": "INSTANCE0._TMP_MUL6109242_ENO",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 50,
+      "path": "INSTANCE0._TMP_MUL6109242_OUT",
+      "type": "INT",
+      "size": 2
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 0,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.ENABLE",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 1,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.HOST",
+      "type": "STRING",
+      "size": 127
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 2,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.PORT",
+      "type": "INT",
+      "size": 2
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 3,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.SEND_DATA",
+      "type": "STRING",
+      "size": 127
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 4,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.SEND_TRIG",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 5,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.CONNECTED",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 6,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.RECV_DATA",
+      "type": "STRING",
+      "size": 127
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 7,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.DATA_RCVD",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 8,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.ERROR",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 9,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.FIRST_RUN",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 10,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.SHM_IN_PTR",
+      "type": "ULINT",
+      "size": 8
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 11,
+      "path": "INSTANCE1.TCP_CLIENT_FB0.SHM_OUT_PTR",
+      "type": "ULINT",
+      "size": 8
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 12,
+      "path": "INSTANCE1.TCP_SEND_REQ",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 13,
+      "path": "INSTANCE1.TCP_OK",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 14,
+      "path": "INSTANCE1.RECVD_DATA",
+      "type": "STRING",
+      "size": 127
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 15,
+      "path": "INSTANCE1.REVD_OK",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 16,
+      "path": "INSTANCE1.ERR_OCC",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 17,
+      "path": "INSTANCE1.TCP_SEND_REQ_1",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 18,
+      "path": "INSTANCE1.LISTEN_OK",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 19,
+      "path": "INSTANCE1.CLIENT_OK",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 20,
+      "path": "INSTANCE1.RECVD_DATA_1",
+      "type": "STRING",
+      "size": 127
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 21,
+      "path": "INSTANCE1.REVD_OK_1",
+      "type": "BOOL",
+      "size": 1
+    },
+    {
+      "arrayIdx": 2,
+      "elemIdx": 22,
+      "path": "INSTANCE1.ERR_OCC_1",
+      "type": "BOOL",
+      "size": 1
+    }
+  ],
+  "retainVars": [
+    {
+      "arrayIdx": 1,
+      "elemIdx": 34,
+      "path": "INSTANCE0._TMP_R_TRIG8170820.M",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 37,
+      "path": "INSTANCE0.R_TRIG1.M",
+      "size": 1
+    },
+    {
+      "arrayIdx": 1,
+      "elemIdx": 40,
+      "path": "INSTANCE0.R_TRIG2.M",
+      "size": 1
+    }
+  ],
+  "retainLayoutHash": "5e5a8814",
+  "retainBlobSize": 17
+}
