@@ -1,0 +1,89 @@
+{
+  "name": "OPC_UA",
+  "protocol": "opcua",
+  "opcuaServerConfig": {
+    "server": {
+      "enabled": true,
+      "name": "OpenPLC OPC UA Server",
+      "applicationUri": "urn:openplc:opcua:server",
+      "productUri": "urn:openplc:runtime",
+      "bindAddress": "127.0.0.1",
+      "port": 4841,
+      "endpointPath": "/openplc/opcua"
+    },
+    "securityProfiles": [
+      {
+        "id": "default-insecure",
+        "name": "insecure",
+        "enabled": true,
+        "securityPolicy": "None",
+        "securityMode": "None",
+        "authMethods": [
+          "Anonymous"
+        ],
+        "anonymousRole": "viewer"
+      }
+    ],
+    "security": {
+      "serverCertificateStrategy": "auto_self_signed",
+      "serverCertificateCustom": null,
+      "serverPrivateKeyCustom": null,
+      "trustedClientCertificates": []
+    },
+    "users": [],
+    "cycleTimeMs": 300,
+    "addressSpace": {
+      "namespaceUri": "urn:openplc:opcua:namespace",
+      "nodes": [
+        {
+          "id": "4bd41453-c900-4ff7-a421-9f3a2bdcd604",
+          "pouName": "ld_Basics",
+          "variablePath": "OPC_DATA_1",
+          "variableType": "INT",
+          "nodeId": "PLC.ld_Basics.OPC_DATA_1",
+          "browseName": "OPC_DATA_1",
+          "displayName": "Opc Data 1",
+          "description": "",
+          "permissions": {
+            "viewer": "rw",
+            "operator": "rw",
+            "engineer": "rw"
+          },
+          "nodeType": "variable"
+        },
+        {
+          "id": "f641601a-29f7-40f2-8461-d6eda31c3674",
+          "pouName": "ld_Basics",
+          "variablePath": "OPC_DATA_2",
+          "variableType": "DINT",
+          "nodeId": "PLC.ld_Basics.OPC_DATA_2",
+          "browseName": "OPC_DATA_2",
+          "displayName": "Opc Data 2",
+          "description": "",
+          "permissions": {
+            "viewer": "rw",
+            "operator": "rw",
+            "engineer": "rw"
+          },
+          "nodeType": "variable"
+        },
+        {
+          "id": "c5c9f2e4-1418-4fad-8fc7-b87f4a332b25",
+          "pouName": "ld_Basics",
+          "variablePath": "OPC_DATA_3",
+          "variableType": "DINT",
+          "nodeId": "PLC.ld_Basics.OPC_DATA_3",
+          "browseName": "OPC_DATA_3",
+          "displayName": "Opc Data 3",
+          "description": "",
+          "permissions": {
+            "viewer": "rw",
+            "operator": "rw",
+            "engineer": "rw"
+          },
+          "nodeType": "variable"
+        }
+      ]
+    }
+  }
+}

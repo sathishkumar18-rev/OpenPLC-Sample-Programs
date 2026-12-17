@@ -1,0 +1,1519 @@
+PROGRAM mqtt_SendRecv_prg
+  VAR
+    MQTT_ENABLE : BOOL;
+    MQTT_CNCT_OK : BOOL;
+    MQTT_CLIENT_FB2 : MQTT_CLIENT_FB;
+    RECEIVED_DATA : STRING;
+    RCV_OK : BOOL;
+    ERR_OCC : BOOL;
+  END_VAR
+
+{
+  "name": "mqtt_SendRecv_prg",
+  "rung": {
+    "comment": "",
+    "edges": [
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_9b84ac52-25bd-492d-973e-d6bfc488e5c4",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "targetHandle": "ENABLE",
+        "id": "xy-edge__INPUT-VARIABLE_9b84ac52-25bd-492d-973e-d6bfc488e5c4output-variable-BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aebENABLE"
+      },
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_3585f75a-eb9f-4fa7-a490-1ab55cbd126f",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "targetHandle": "BROKER",
+        "id": "xy-edge__INPUT-VARIABLE_3585f75a-eb9f-4fa7-a490-1ab55cbd126foutput-variable-BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aebBROKER"
+      },
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_e021a220-b651-4079-bc26-f80e1a187b76",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "targetHandle": "PORT",
+        "id": "xy-edge__INPUT-VARIABLE_e021a220-b651-4079-bc26-f80e1a187b76output-variable-BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aebPORT"
+      },
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_665bb85e-3cdb-4cab-8d0f-a3ba3c67a132",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "targetHandle": "PUB_TOPIC",
+        "id": "xy-edge__INPUT-VARIABLE_665bb85e-3cdb-4cab-8d0f-a3ba3c67a132output-variable-BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aebPUB_TOPIC"
+      },
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_314ba337-f109-4544-a0d5-f1242d56adf8",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "targetHandle": "PUB_MSG",
+        "id": "xy-edge__INPUT-VARIABLE_314ba337-f109-4544-a0d5-f1242d56adf8output-variable-BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aebPUB_MSG"
+      },
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_b975f052-360d-4dd2-839f-98f65a229165",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "targetHandle": "PUB_TRIG",
+        "id": "xy-edge__INPUT-VARIABLE_b975f052-360d-4dd2-839f-98f65a229165output-variable-BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aebPUB_TRIG"
+      },
+      {
+        "type": "smoothstep",
+        "source": "INPUT-VARIABLE_c7734333-b431-4b1c-ba07-f9bf9e2f8117",
+        "sourceHandle": "output-variable",
+        "target": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "targetHandle": "SUB_TOPIC",
+        "id": "xy-edge__INPUT-VARIABLE_c7734333-b431-4b1c-ba07-f9bf9e2f8117output-variable-BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aebSUB_TOPIC"
+      },
+      {
+        "type": "smoothstep",
+        "source": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "sourceHandle": "CONNECTED",
+        "target": "OUTPUT-VARIABLE_dd09b33e-666b-4d32-8616-4350db0777d2",
+        "targetHandle": "input-variable",
+        "id": "xy-edge__BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aebCONNECTED-OUTPUT-VARIABLE_dd09b33e-666b-4d32-8616-4350db0777d2input-variable"
+      },
+      {
+        "type": "smoothstep",
+        "source": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "sourceHandle": "SUB_MSG",
+        "target": "OUTPUT-VARIABLE_d691ef2e-2e4b-40c4-87df-d21447c14383",
+        "targetHandle": "input-variable",
+        "id": "xy-edge__BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aebSUB_MSG-OUTPUT-VARIABLE_d691ef2e-2e4b-40c4-87df-d21447c14383input-variable"
+      },
+      {
+        "type": "smoothstep",
+        "source": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "sourceHandle": "MSG_RCVD",
+        "target": "OUTPUT-VARIABLE_9e15f57e-1fef-4d5e-a063-2a5820783b98",
+        "targetHandle": "input-variable",
+        "id": "xy-edge__BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aebMSG_RCVD-OUTPUT-VARIABLE_9e15f57e-1fef-4d5e-a063-2a5820783b98input-variable"
+      },
+      {
+        "type": "smoothstep",
+        "source": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "sourceHandle": "ERROR",
+        "target": "OUTPUT-VARIABLE_b2118fb5-64b1-48a7-8ebc-33ae245a2d2a",
+        "targetHandle": "input-variable",
+        "id": "xy-edge__BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aebERROR-OUTPUT-VARIABLE_b2118fb5-64b1-48a7-8ebc-33ae245a2d2ainput-variable"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "INPUT-VARIABLE_9b84ac52-25bd-492d-973e-d6bfc488e5c4",
+        "type": "input-variable",
+        "position": {
+          "x": 176,
+          "y": 80
+        },
+        "width": 64,
+        "height": 32,
+        "measured": {
+          "width": 64,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 80
+              },
+              "relPosition": {
+                "x": 48,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 240,
+                "y": 80
+              },
+              "relPosition": {
+                "x": 48,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 240,
+              "y": 80
+            },
+            "relPosition": {
+              "x": 48,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "3653625",
+          "variable": {
+            "name": "TRUE"
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "INPUT-VARIABLE_3585f75a-eb9f-4fa7-a490-1ab55cbd126f",
+        "type": "input-variable",
+        "position": {
+          "x": 96,
+          "y": 128
+        },
+        "width": 144,
+        "height": 32,
+        "measured": {
+          "width": 144,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 192,
+                "y": 128
+              },
+              "relPosition": {
+                "x": 128,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 192,
+                "y": 128
+              },
+              "relPosition": {
+                "x": 128,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 192,
+              "y": 128
+            },
+            "relPosition": {
+              "x": 128,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "5405892",
+          "variable": {
+            "name": "'broker.hivemq.com'"
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "INPUT-VARIABLE_e021a220-b651-4079-bc26-f80e1a187b76",
+        "type": "input-variable",
+        "position": {
+          "x": 176,
+          "y": 176
+        },
+        "width": 64,
+        "height": 32,
+        "measured": {
+          "width": 64,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 208,
+                "y": 176
+              },
+              "relPosition": {
+                "x": 48,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 208,
+                "y": 176
+              },
+              "relPosition": {
+                "x": 48,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 208,
+              "y": 176
+            },
+            "relPosition": {
+              "x": 48,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "5390548",
+          "variable": {
+            "name": "1883"
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "INPUT-VARIABLE_665bb85e-3cdb-4cab-8d0f-a3ba3c67a132",
+        "type": "input-variable",
+        "position": {
+          "x": 96,
+          "y": 224
+        },
+        "width": 144,
+        "height": 32,
+        "measured": {
+          "width": 144,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 224,
+                "y": 224
+              },
+              "relPosition": {
+                "x": 128,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 224,
+                "y": 224
+              },
+              "relPosition": {
+                "x": 128,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 224,
+              "y": 224
+            },
+            "relPosition": {
+              "x": 128,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "6763910",
+          "variable": {
+            "name": "'OpenPLCToNodered'"
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "INPUT-VARIABLE_314ba337-f109-4544-a0d5-f1242d56adf8",
+        "type": "input-variable",
+        "position": {
+          "x": 48,
+          "y": 272
+        },
+        "width": 192,
+        "height": 32,
+        "measured": {
+          "width": 192,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 224,
+                "y": 272
+              },
+              "relPosition": {
+                "x": 176,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 224,
+                "y": 272
+              },
+              "relPosition": {
+                "x": 176,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 224,
+              "y": 272
+            },
+            "relPosition": {
+              "x": 176,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "8870278",
+          "variable": {
+            "name": "'Hi Nodered, This is OpenPLC'"
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "INPUT-VARIABLE_b975f052-360d-4dd2-839f-98f65a229165",
+        "type": "input-variable",
+        "position": {
+          "x": 128,
+          "y": 320
+        },
+        "width": 112,
+        "height": 32,
+        "measured": {
+          "width": 112,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 224,
+                "y": 320
+              },
+              "relPosition": {
+                "x": 96,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 224,
+                "y": 320
+              },
+              "relPosition": {
+                "x": 96,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 224,
+              "y": 320
+            },
+            "relPosition": {
+              "x": 96,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "4103284",
+          "variable": {
+            "id": "",
+            "name": "MQTT_ENABLE",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "BLOCK_d821425d-700b-4c19-9d9f-2761c13d9aeb",
+        "type": "block",
+        "position": {
+          "x": 272,
+          "y": 48
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 160
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 48
+              },
+              "id": "ENABLE",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 48,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 208
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 96
+              },
+              "id": "BROKER",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 96,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 256
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 144
+              },
+              "id": "PORT",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 144,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 304
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 192
+              },
+              "id": "PUB_TOPIC",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 192,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 352
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 240
+              },
+              "id": "PUB_MSG",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 240,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 400
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 288
+              },
+              "id": "PUB_TRIG",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 288,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 448
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 336
+              },
+              "id": "SUB_TOPIC",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 336,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 936,
+                "y": 160
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 48
+              },
+              "id": "CONNECTED",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 48,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 936,
+                "y": 208
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 96
+              },
+              "id": "SUB_MSG",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 96,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 936,
+                "y": 256
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 144
+              },
+              "id": "MSG_RCVD",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 144,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 936,
+                "y": 304
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 192
+              },
+              "id": "ERROR",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 192,
+                "right": 0
+              }
+            }
+          ],
+          "inputHandles": [
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 160
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 48
+              },
+              "id": "ENABLE",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 48,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 208
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 96
+              },
+              "id": "BROKER",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 96,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 256
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 144
+              },
+              "id": "PORT",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 144,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 304
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 192
+              },
+              "id": "PUB_TOPIC",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 192,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 352
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 240
+              },
+              "id": "PUB_MSG",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 240,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 400
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 288
+              },
+              "id": "PUB_TRIG",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 288,
+                "left": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 720,
+                "y": 448
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 336
+              },
+              "id": "SUB_TOPIC",
+              "position": "left",
+              "type": "target",
+              "style": {
+                "top": 336,
+                "left": 0
+              }
+            }
+          ],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 936,
+                "y": 160
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 48
+              },
+              "id": "CONNECTED",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 48,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 936,
+                "y": 208
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 96
+              },
+              "id": "SUB_MSG",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 96,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 936,
+                "y": 256
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 144
+              },
+              "id": "MSG_RCVD",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 144,
+                "right": 0
+              }
+            },
+            {
+              "glbPosition": {
+                "x": 936,
+                "y": 304
+              },
+              "relPosition": {
+                "x": 216,
+                "y": 192
+              },
+              "id": "ERROR",
+              "position": "right",
+              "type": "source",
+              "style": {
+                "top": 192,
+                "right": 0
+              }
+            }
+          ],
+          "inputConnector": {
+            "glbPosition": {
+              "x": 720,
+              "y": 160
+            },
+            "relPosition": {
+              "x": 0,
+              "y": 48
+            },
+            "id": "ENABLE",
+            "position": "left",
+            "type": "target",
+            "style": {
+              "top": 48,
+              "left": 0
+            }
+          },
+          "outputConnector": {
+            "glbPosition": {
+              "x": 936,
+              "y": 160
+            },
+            "relPosition": {
+              "x": 216,
+              "y": 48
+            },
+            "id": "CONNECTED",
+            "position": "right",
+            "type": "source",
+            "style": {
+              "top": 48,
+              "right": 0
+            }
+          },
+          "numericId": "3816245",
+          "variant": {
+            "name": "MQTT_CLIENT_FB",
+            "type": "function-block",
+            "variables": [
+              {
+                "name": "ENABLE",
+                "class": "input",
+                "type": {
+                  "definition": "base-type",
+                  "value": "BOOL"
+                }
+              },
+              {
+                "name": "BROKER",
+                "class": "input",
+                "type": {
+                  "definition": "base-type",
+                  "value": "STRING"
+                }
+              },
+              {
+                "name": "PORT",
+                "class": "input",
+                "type": {
+                  "definition": "base-type",
+                  "value": "INT"
+                }
+              },
+              {
+                "name": "PUB_TOPIC",
+                "class": "input",
+                "type": {
+                  "definition": "base-type",
+                  "value": "STRING"
+                }
+              },
+              {
+                "name": "PUB_MSG",
+                "class": "input",
+                "type": {
+                  "definition": "base-type",
+                  "value": "STRING"
+                }
+              },
+              {
+                "name": "PUB_TRIG",
+                "class": "input",
+                "type": {
+                  "definition": "base-type",
+                  "value": "BOOL"
+                }
+              },
+              {
+                "name": "SUB_TOPIC",
+                "class": "input",
+                "type": {
+                  "definition": "base-type",
+                  "value": "STRING"
+                }
+              },
+              {
+                "name": "CONNECTED",
+                "class": "output",
+                "type": {
+                  "definition": "base-type",
+                  "value": "BOOL"
+                }
+              },
+              {
+                "name": "SUB_MSG",
+                "class": "output",
+                "type": {
+                  "definition": "base-type",
+                  "value": "STRING"
+                }
+              },
+              {
+                "name": "MSG_RCVD",
+                "class": "output",
+                "type": {
+                  "definition": "base-type",
+                  "value": "BOOL"
+                }
+              },
+              {
+                "name": "ERROR",
+                "class": "output",
+                "type": {
+                  "definition": "base-type",
+                  "value": "BOOL"
+                }
+              }
+            ],
+            "documentation": "",
+            "extensible": false
+          },
+          "variable": {
+            "name": "MQTT_CLIENT_FB2"
+          },
+          "executionOrder": 0,
+          "executionControl": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "width": 216,
+        "height": 360,
+        "measured": {
+          "width": 216,
+          "height": 360
+        },
+        "draggable": true,
+        "selectable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "INPUT-VARIABLE_c7734333-b431-4b1c-ba07-f9bf9e2f8117",
+        "type": "input-variable",
+        "position": {
+          "x": 96,
+          "y": 368
+        },
+        "width": 144,
+        "height": 32,
+        "measured": {
+          "width": 144,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 320,
+                "y": 272
+              },
+              "relPosition": {
+                "x": 128,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "inputHandles": [],
+          "outputHandles": [
+            {
+              "glbPosition": {
+                "x": 320,
+                "y": 272
+              },
+              "relPosition": {
+                "x": 128,
+                "y": 16
+              },
+              "id": "output-variable",
+              "position": "right",
+              "type": "source"
+            }
+          ],
+          "outputConnector": {
+            "glbPosition": {
+              "x": 320,
+              "y": 272
+            },
+            "relPosition": {
+              "x": 128,
+              "y": 16
+            },
+            "id": "output-variable",
+            "position": "right",
+            "type": "source"
+          },
+          "numericId": "5644331",
+          "variable": {
+            "name": "'NoderedToOpenPLC'"
+          },
+          "executionOrder": 0,
+          "variant": "input-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "OUTPUT-VARIABLE_dd09b33e-666b-4d32-8616-4350db0777d2",
+        "type": "output-variable",
+        "position": {
+          "x": 512,
+          "y": 80
+        },
+        "width": 128,
+        "height": 32,
+        "measured": {
+          "width": 128,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 496,
+                "y": 80
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "inputHandles": [
+            {
+              "glbPosition": {
+                "x": 496,
+                "y": 80
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "outputHandles": [],
+          "inputConnector": {
+            "glbPosition": {
+              "x": 496,
+              "y": 80
+            },
+            "relPosition": {
+              "x": 0,
+              "y": 16
+            },
+            "id": "input-variable",
+            "position": "left",
+            "type": "target"
+          },
+          "numericId": "8223455",
+          "variable": {
+            "id": "",
+            "name": "MQTT_CNCT_OK",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "variant": "output-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "OUTPUT-VARIABLE_d691ef2e-2e4b-40c4-87df-d21447c14383",
+        "type": "output-variable",
+        "position": {
+          "x": 512,
+          "y": 128
+        },
+        "width": 112,
+        "height": 32,
+        "measured": {
+          "width": 112,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 544,
+                "y": 144
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "inputHandles": [
+            {
+              "glbPosition": {
+                "x": 544,
+                "y": 144
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "outputHandles": [],
+          "inputConnector": {
+            "glbPosition": {
+              "x": 544,
+              "y": 144
+            },
+            "relPosition": {
+              "x": 0,
+              "y": 16
+            },
+            "id": "input-variable",
+            "position": "left",
+            "type": "target"
+          },
+          "numericId": "4500616",
+          "variable": {
+            "id": "",
+            "name": "RECEIVED_DATA",
+            "type": {
+              "definition": "base-type",
+              "value": "STRING"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "variant": "output-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "OUTPUT-VARIABLE_9e15f57e-1fef-4d5e-a063-2a5820783b98",
+        "type": "output-variable",
+        "position": {
+          "x": 512,
+          "y": 176
+        },
+        "width": 80,
+        "height": 32,
+        "measured": {
+          "width": 80,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 528,
+                "y": 208
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "inputHandles": [
+            {
+              "glbPosition": {
+                "x": 528,
+                "y": 208
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "outputHandles": [],
+          "inputConnector": {
+            "glbPosition": {
+              "x": 528,
+              "y": 208
+            },
+            "relPosition": {
+              "x": 0,
+              "y": 16
+            },
+            "id": "input-variable",
+            "position": "left",
+            "type": "target"
+          },
+          "numericId": "2046432",
+          "variable": {
+            "id": "",
+            "name": "RCV_OK",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "variant": "output-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "OUTPUT-VARIABLE_b2118fb5-64b1-48a7-8ebc-33ae245a2d2a",
+        "type": "output-variable",
+        "position": {
+          "x": 512,
+          "y": 224
+        },
+        "width": 80,
+        "height": 32,
+        "measured": {
+          "width": 80,
+          "height": 32
+        },
+        "data": {
+          "handles": [
+            {
+              "glbPosition": {
+                "x": 512,
+                "y": 256
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "inputHandles": [
+            {
+              "glbPosition": {
+                "x": 512,
+                "y": 256
+              },
+              "relPosition": {
+                "x": 0,
+                "y": 16
+              },
+              "id": "input-variable",
+              "position": "left",
+              "type": "target"
+            }
+          ],
+          "outputHandles": [],
+          "inputConnector": {
+            "glbPosition": {
+              "x": 512,
+              "y": 256
+            },
+            "relPosition": {
+              "x": 0,
+              "y": 16
+            },
+            "id": "input-variable",
+            "position": "left",
+            "type": "target"
+          },
+          "numericId": "4778490",
+          "variable": {
+            "id": "",
+            "name": "ERR_OCC",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "class": "local",
+            "location": "",
+            "documentation": "",
+            "debug": false
+          },
+          "executionOrder": 0,
+          "variant": "output-variable",
+          "negated": false,
+          "draggable": true,
+          "selectable": true,
+          "deletable": true
+        },
+        "deletable": true,
+        "selectable": true,
+        "draggable": true,
+        "selected": false,
+        "dragging": false
+      }
+    ],
+    "selectedNodes": []
+  }
+}
+END_PROGRAM
