@@ -1,0 +1,58 @@
+{
+  "name": "ModbusTCPsim",
+  "protocol": "modbus-tcp",
+  "modbusTcpConfig": {
+    "host": "127.0.0.1",
+    "port": 502,
+    "timeout": 1000,
+    "slaveId": 1,
+    "ioGroups": [
+      {
+        "id": "e6821f17-d682-4999-b9a9-3b6c11b0d90d",
+        "name": "ModSim_Test_IO",
+        "functionCode": "1",
+        "cycleTime": 100,
+        "offset": "0",
+        "length": 5,
+        "errorHandling": "keep-last-value",
+        "ioPoints": [
+          {
+            "id": "ModSim_Test_IO_0",
+            "name": "ModSim_Test_IO_0",
+            "type": "Digital Input (Coil Status)",
+            "iecLocation": "%IX0.0",
+            "alias": ""
+          },
+          {
+            "id": "ModSim_Test_IO_1",
+            "name": "ModSim_Test_IO_1",
+            "type": "Digital Input (Coil Status)",
+            "iecLocation": "%IX0.1",
+            "alias": ""
+          },
+          {
+            "id": "ModSim_Test_IO_2",
+            "name": "ModSim_Test_IO_2",
+            "type": "Digital Input (Coil Status)",
+            "iecLocation": "%IX0.2",
+            "alias": ""
+          },
+          {
+            "id": "ModSim_Test_IO_3",
+            "name": "ModSim_Test_IO_3",
+            "type": "Digital Input (Coil Status)",
+            "iecLocation": "%IX0.3",
+            "alias": ""
+          },
+          {
+            "id": "ModSim_Test_IO_4",
+            "name": "ModSim_Test_IO_4",
+            "type": "Digital Input (Coil Status)",
+            "iecLocation": "%IX0.4",
+            "alias": ""
+          }
+        ]
+      }
+    ]
+  }
+}
