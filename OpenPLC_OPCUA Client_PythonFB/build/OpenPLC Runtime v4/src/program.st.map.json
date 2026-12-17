@@ -1,0 +1,19 @@
+{
+  "pouOffsets": {
+    "ld_Basics": {
+      "kind": "PROGRAM",
+      "startLine": 9,
+      "endLine": 84
+    },
+    "opc_Client": {
+      "kind": "PROGRAM",
+      "startLine": 86,
+      "endLine": 108
+    },
+    "OPC_Client_FB": {
+      "kind": "FUNCTION_BLOCK",
+      "startLine": 110,
+      "endLine": 621
+    }
+  }
+}
